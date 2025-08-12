@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block desenvolvendo %}
+<div class="container mt-5">
+  <div class="row">
+      <div class="col-md-12">
+          {% if produtos %}
+            <h1>Categoria de {{ categoria }}</h1>
+            {% for produto in produtos %}
+              <div class="card mb-3">
+                <div class="row g-0">
+                  <div class="col-md-4">
+                    <img src="{{ produto.imagem.url }}" 
+                      class="card-img-top" width="300px" alt="{{ produto.nome }}">
+                  </div>
+                  <div class="col-md-8">
+                    <div class="card-body">
+                      <h5 class="card-title">{{ produto.nome }}</h5>
+                      <p class="card-text">{{ produto.descricao }}</p>
+                      <p class="card-text"><small class="text-muted">R$ {{ produto.preco }}</small></p>
+                      <a href="{% url 'produto' produto.id %}" class="btn btn-primary">Ver detalhes</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            {% endfor %}
+          {% else %}
+            <h1>Não existe ou não foi catalogado</h1>
+          {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

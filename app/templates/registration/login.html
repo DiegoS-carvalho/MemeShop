@@ -1,0 +1,45 @@
+{% extends 'registration//baseUser.html' %}
+{% block titulo %} Login {% endblock %}
+{% block desenvolvendo %}
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card mt-5">
+        <div class="card-header">
+          <h3 class="text-center">Login</h3>
+        </div>
+        <div class="card-body">
+          {% if form.errors %}
+            <div class="alert alert-danger">
+              <p>Por favor, corrija os erros abaixo:</p>
+              {% for field, errors in form.errors.items %}
+                <strong>{{ field }}:</strong>
+                {% for error in errors %}
+                  <p>{{ error }}</p>
+                {% endfor %}
+              {% endfor %}
+              </div>
+          {% endif %}
+          <form method="post">
+            {% csrf_token %}
+            <div class="col-md-12 mb-3">
+              <label for="id_username">Nome de Usuário:</label>
+              {{ form.username }}
+            </div>
+            <div class="col-md-12 mb-3">
+              <label for="id_password">Senha:</label>
+              {{ form.password }}
+            </div>
+            <div class="col-md-12 mb-3">
+              <button type="submit" class="btn btn-primary">Entrar</button>
+            </div>
+            <div class="col-md-12 mb-3">
+              <p>Não tem uma conta? <a href="{% url 'cadastro' %}">Cadastre-se</a></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,80 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block titulo %}{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" />
+  </head> 
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="/">Livraria Virtual</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto">
+                       {% for categoria in categorias %}
+                        {% if categoria == categoria_selecionada and categoria_selecionada %}
+                        <li class="nav-item">
+                            <a class="nav-link active" 
+                                href="{% url 'categoria' categoria.id %}">{{categoria.nome }}</a>
+                        </li>
+                        {% else %}
+                        <li class="nav-item">
+                            <a class="nav-link" 
+                                href="{% url 'categoria' categoria.id %}">{{categoria.nome }}</a>
+                        </li>
+                        {% endif %}
+                        {% endfor %}
+                    </ul>
+                    <form action="{% url 'buscar' %}" method="get">
+                        <div class="input-group me-3">
+                        <input type="text" name="termo" class="form-control" placeholder="Buscar">
+                        <button class="btn btn-outline-secondary" type="submit">
+                            <i class="bi bi-search"></i>
+                        </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </nav>
+        {% block desenvolvendo %}
+        {% endblock %}
+        <footer class="bg-dark text-light py-4 mt-4">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-4">
+                        <h5>Atendimento</h5>
+                        <p>Segunda a Sexta: 9h às 18h</p>
+                        <p>contato@livrariavirtual.com.br</p>
+                    </div>
+                    <div class="col-md-4">
+                        <h5>Institucional</h5>
+                        <ul class="list-unstyled">
+                            <li><a href="{% url 'sobre nós' %}" class="text-light">Sobre Nós</a></li>
+                            <li><a href="{% url 'politica de privacidade' %}" class="text-light">Política de Privacidade</a></li>
+                            <li><a href="{% url 'politica de trocas' %}" class="text-light">Trocas e Devoluções</a></li>
+                            <li><a href="{% url 'contato' %}" class="text-light">Contato</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h5>Newsletter</h5>
+                        <p>Receba nossas novidades e promoções!</p>
+                        <div class="input-group">
+                            <input type="email" class="form-control" placeholder="Seu e-mail">
+                            <button class="btn btn-primary">Cadastrar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+  </body>
+</html>
